@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>株式会社whitespace | 公式コーポレートサイト</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans:  ['Inter', 'Noto Sans JP', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark:      '#0D0D0D',
+                            light:     '#F8F7F4',
+                            cream:     '#F0EDE6',
+                            accent:    '#C96A4A',
+                            accentlt:  '#E8A98C',
+                            intellect: '#2C4A6E',
+                            intellectlt: '#5B7FA6',
+                            gray:      '#6B6B6B',
+                            line:      'rgba(13,13,13,0.08)',
+                        }
+                    },
+                    animation: {
+                        'fade-up':    'fadeUp 1.2s cubic-bezier(0.22,1,0.36,1) forwards',
+                        'subtle-zoom':'subtleZoom 24s infinite alternate ease-in-out',
+                        'breath':     'breath 8s infinite ease-in-out',
+                        'line-grow':  'lineGrow 1.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeUp: {
+                            '0%':   { opacity: '0', transform: 'translateY(28px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        subtleZoom: {
+                            '0%':   { transform: 'scale(1)' },
+                            '100%': { transform: 'scale(1.06)' },
+                        },
+                        breath: {
+                            '0%, 100%': { transform: 'scale(0.92)', opacity: '0.35' },
+                            '50%':      { transform: 'scale(1.10)', opacity: '0.75' },
+                        },
+                        lineGrow: {
+                            '0%':   { width: '0' },
+                            '100%': { width: '3rem' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ─── Reveal on scroll ─── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ─── Outlined ghost text ─── */
+        .text-outline {
+            -webkit-text-stroke: 1px rgba(13,13,13,0.12);
+            color: transparent;
+            user-select: none;
+        }
+
+        /* ─── Gradient border card ─── */
+        .card-gradient-border {
+            position: relative;
+            background: #fff;
+            border-radius: 1.5rem;
+        }
+        .card-gradient-border::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(201,106,74,0.25) 0%, rgba(44,74,110,0.15) 100%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        /* ─── Noise texture overlay ─── */
+        .noise-overlay::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            opacity: 0.4;
+        }
+
+        /* ─── Horizontal rule with gradient ─── */
+        .hr-gradient {
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(13,13,13,0.12), transparent);
+        }
+
+        /* ─── Tag pill ─── */
+        .tag-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.65rem;
+            letter-spacing: 0.18em;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 0.35rem 0.9rem;
+            border-radius: 9999px;
+        }
+
+        /* ─── Smooth underline link ─── */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: currentColor;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        /* ─── Dot grid pattern ─── */
+        .dot-grid {
+            background-image: radial-gradient(rgba(13,13,13,0.08) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* ─── Line grid pattern ─── */
+        .line-grid {
+            background-image:
+                linear-gradient(to right, rgba(13,13,13,0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(13,13,13,0.04) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+
+        /* ─── Service card image overlay ─── */
+        .img-overlay {
+            background: linear-gradient(to top, rgba(13,13,13,0.35) 0%, transparent 60%);
+        }
+
+        /* ─── Strength number ─── */
+        .strength-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 5rem;
+            line-height: 1;
+            font-weight: 300;
+            color: rgba(13,13,13,0.06);
+            position: absolute;
+            top: -0.5rem;
+            right: -0.5rem;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        /* ─── Scroll indicator line ─── */
+        @keyframes scrollLine {
+            0%   { transform: scaleY(0); transform-origin: top; }
+            50%  { transform: scaleY(1); transform-origin: top; }
+            51%  { transform: scaleY(1); transform-origin: bottom; }
+            100% { transform: scaleY(0); transform-origin: bottom; }
+        }
+        .scroll-line {
+            animation: scrollLine 2s ease-in-out infinite;
+        }
+
+        /* ─── Mobile menu backdrop ─── */
+        #mobile-menu {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        #mobile-menu.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #mobile-menu:not(.hidden) {
+            opacity: 1;
+        }
+
+        /* ─── Table row hover ─── */
+        .profile-row {
+            transition: background 0.2s ease;
+        }
+        .profile-row:hover {
+            background: rgba(13,13,13,0.02);
+        }
+    </style>
+</head>
+
+<body class="bg-brand-light text-brand-dark font-sans overflow-x-hidden selection:bg-brand-dark selection:text-white antialiased">
+
+<!-- ═══════════════════════════════════════════
+     NAVIGATION
+═══════════════════════════════════════════ -->
+<header class="fixed top-0 left-0 w-full z-50 transition-all duration-500" id="main-header">
+    <div class="absolute inset-0 bg-brand-light/70 backdrop-blur-xl border-b border-brand-line" id="header-bg"></div>
+    <div class="relative max-w-7xl mx-auto px-6 lg:px-10 h-[72px] flex items-center justify-between">
+
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2.5 group" aria-label="whitespace トップへ">
+            <span class="font-serif text-[1.45rem] font-semibold tracking-[0.18em] transition-colors duration-300 group-hover:text-brand-accent">
+                whitespace
+            </span>
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-accent opacity-80 group-hover:scale-125 transition-transform duration-300"></span>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-10" aria-label="メインナビゲーション">
+            <a href="#about"    class="nav-link text-[0.78rem] font-medium tracking-[0.2em] text-brand-dark/60 hover:text-brand-dark transition-colors duration-200">ABOUT</a>
+            <a href="#services" class="nav-link text-[0.78rem] font-medium tracking-[0.2em] text-brand-dark/60 hover:text-brand-dark transition-colors duration-200">SERVICES</a>
+            <a href="#concept"  class="nav-link text-[0.78rem] font-medium tracking-[0.2em] text-brand-dark/60 hover:text-brand-dark transition-colors duration-200">MINDSPACE</a>
+            <a href="#profile"  class="nav-link text-[0.78rem] font-medium tracking-[0.2em] text-brand-dark/60 hover:text-brand-dark transition-colors duration-200">PROFILE</a>
+        </nav>
+
+        <!-- Hamburger -->
+        <button class="md:hidden flex flex-col justify-between w-6 h-[18px] z-50" id="mobile-menu-btn" aria-label="メニューを開く">
+            <span class="w-full h-[1.5px] bg-brand-dark transition-all duration-300 origin-left" id="bar1"></span>
+            <span class="w-full h-[1.5px] bg-brand-dark transition-all duration-300" id="bar2"></span>
+            <span class="w-full h-[1.5px] bg-brand-dark transition-all duration-300 origin-left" id="bar3"></span>
+        </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="hidden md:hidden fixed inset-0 top-[72px] bg-brand-light z-40 px-8 py-14" id="mobile-menu">
+        <nav class="flex flex-col gap-0" aria-label="モバイルナビゲーション">
+            <a href="#about"    class="mobile-link font-serif text-3xl font-light py-5 border-b border-brand-line hover:text-brand-accent transition-colors duration-200">About</a>
+            <a href="#services" class="mobile-link font-serif text-3xl font-light py-5 border-b border-brand-line hover:text-brand-accent transition-colors duration-200">Services</a>
+            <a href="#concept"  class="mobile-link font-serif text-3xl font-light py-5 border-b border-brand-line hover:text-brand-accent transition-colors duration-200">Mindspace</a>
+            <a href="#profile"  class="mobile-link font-serif text-3xl font-light py-5 border-b border-brand-line hover:text-brand-accent transition-colors duration-200">Profile</a>
+        </nav>
+    </div>
+</header>
+
+
+<!-- ═══════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════ -->
+<section class="relative min-h-screen flex items-center justify-center pt-[72px] px-6 overflow-hidden bg-brand-light noise-overlay">
+
+    <!-- Ghost background text -->
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none">
+        <span class="text-outline font-serif font-semibold text-[20vw] leading-none tracking-tighter">ws</span>
+    </div>
+
+    <!-- Subtle gradient orbs -->
+    <div class="absolute top-1/4 -left-32 w-96 h-96 rounded-full bg-brand-accent/5 blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-1/4 -right-32 w-96 h-96 rounded-full bg-brand-intellect/5 blur-3xl pointer-events-none"></div>
+
+    <!-- Hero content -->
+    <div class="relative max-w-4xl mx-auto w-full z-10 text-center animate-fade-up">
+
+        <div class="flex items-center justify-center gap-3 mb-8">
+            <span class="w-8 h-[1px] bg-brand-accent/60"></span>
+            <span class="text-[0.65rem] tracking-[0.45em] text-brand-dark/45 uppercase font-medium">Create Space, Inspire Growth</span>
+            <span class="w-8 h-[1px] bg-brand-accent/60"></span>
+        </div>
+
+        <h1 class="font-serif font-semibold tracking-tight leading-[1.1] mb-8
+                   text-[2.6rem] md:text-[5.5rem] lg:text-[6.5rem]">
+            余白から生まれる<br>
+            豊かさと決断
+        </h1>
+
+        <p class="text-brand-dark/60 font-light leading-[2] max-w-xl mx-auto mb-12
+                  text-[0.9rem] md:text-base">
+            日常に彩りを添える厳選フルーツの販売と、<br class="hidden md:inline">
+            ビジネスに明確な針路を示すコンサルコーチングを提供します。<br>
+            思考を整え、感覚をひらく。そこに、次のステージへの答えがあります。
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="#services"
+               class="px-9 py-4 bg-brand-dark text-white rounded-full text-[0.75rem] font-medium tracking-[0.18em]
+                      hover:bg-brand-accent transition-all duration-400 shadow-md hover:shadow-xl
+                      hover:-translate-y-0.5 w-full sm:w-auto">
+                事業内容を見る
+            </a>
+            <a href="#about"
+               class="px-9 py-4 border border-brand-dark/20 rounded-full text-[0.75rem] font-medium tracking-[0.18em]
+                      hover:border-brand-dark hover:bg-brand-dark hover:text-white
+                      transition-all duration-400 hover:-translate-y-0.5 w-full sm:w-auto">
+                私たちの哲学
+            </a>
+        </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
+        <span class="text-[0.6rem] tracking-[0.3em] uppercase font-light">Scroll</span>
+        <div class="w-[1px] h-14 bg-brand-dark/20 overflow-hidden">
+            <div class="w-full h-full bg-brand-accent scroll-line"></div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     ABOUT
+═══════════════════════════════════════════ -->
+<section id="about" class="py-36 px-6 bg-white relative overflow-hidden">
+
+    <!-- Decorative vertical line -->
+    <div class="absolute left-0 top-0 bottom-0 w-[1px] bg-gradient-to-b from-transparent via-brand-line to-transparent hidden lg:block"></div>
+
+    <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 items-center">
+
+            <!-- Text -->
+            <div class="lg:col-span-7 space-y-8 reveal">
+                <div>
+                    <span class="tag-pill bg-brand-accent/8 text-brand-accent border border-brand-accent/20">
+                        <span class="w-1 h-1 rounded-full bg-brand-accent"></span>
+                        OUR PHILOSOPHY
+                    </span>
+                </div>
+                <h2 class="font-serif font-semibold tracking-tight leading-[1.15]
+                           text-[2rem] md:text-[3.2rem]">
+                    「空白」ではなく、
+                    可能性を引き出すための「余白」
+                </h2>
+                <p class="text-brand-dark/70 leading-[2] font-light text-[0.92rem] md:text-base">
+                    現代のビジネスも、日々の生活も、常に情報とタスクで満たされています。しかし、本当に新しいアイデアが芽吹く瞬間や、本質的な決断を下す瞬間には、必ず心と時間の「余白（whitespace）」が必要です。
+                </p>
+                <p class="text-brand-dark/70 leading-[2] font-light text-[0.92rem] md:text-base">
+                    株式会社whitespaceは、五感を満たす極上の「食」と、思考の霧を晴らす「対話」を通じて、起業家や個人事業主、そしてチームの創造性と推進力を最大化する余白をデザインします。
+                </p>
+                <div class="pt-6 border-t border-brand-line">
+                    <p class="text-[0.65rem] text-brand-dark/35 tracking-[0.25em] uppercase mb-2">Representative</p>
+                    <p class="text-xl font-medium tracking-wide">東 慎吾</p>
+                    <p class="text-[0.75rem] text-brand-dark/50 mt-0.5 tracking-wider">Shingo Azuma</p>
+                </div>
+            </div>
+
+            <!-- Quote card -->
+            <div class="lg:col-span-5 reveal">
+                <div class="relative aspect-square bg-brand-cream rounded-3xl p-10 flex flex-col justify-between overflow-hidden group line-grid">
+
+                    <!-- Corner accent -->
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-brand-accent/8 rounded-bl-3xl"></div>
+                    <div class="absolute bottom-0 left-0 w-16 h-16 bg-brand-intellect/6 rounded-tr-3xl"></div>
+
+                    <div class="z-10">
+                        <span class="font-serif text-7xl leading-none text-brand-accent/25 group-hover:text-brand-accent/40 transition-colors duration-500 block -mb-4">"</span>
+                        <p class="text-[1.2rem] md:text-[1.5rem] font-serif italic text-brand-dark/75 leading-[1.7] mt-6">
+                            No boundary,<br>just a room to breathe<br>and dream.
+                        </p>
+                    </div>
+
+                    <div class="z-10">
+                        <hr class="hr-gradient mb-5">
+                        <p class="text-[0.82rem] font-light tracking-wide text-brand-dark/55 leading-[1.8]">
+                            忙しさを手放した瞬間に、<br>本当のビジョンが動き出す。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     SERVICES
+═══════════════════════════════════════════ -->
+<section id="services" class="py-36 px-6 bg-brand-light relative">
+    <div class="max-w-7xl mx-auto">
+
+        <!-- Header -->
+        <div class="text-center mb-24 reveal">
+            <span class="tag-pill bg-brand-intellect/8 text-brand-intellect border border-brand-intellect/20">
+                <span class="w-1 h-1 rounded-full bg-brand-intellect"></span>
+                OUR SERVICES
+            </span>
+            <h2 class="font-serif font-semibold tracking-tight mt-4
+                       text-[2rem] md:text-[3.2rem]">事業領域</h2>
+            <p class="text-brand-dark/50 mt-4 max-w-lg mx-auto font-light text-[0.88rem] md:text-[0.95rem] leading-[1.9]">
+                五感にアプローチする「フルーツ販売」と、論理と感性にアプローチする「コンサルコーチング」の二軸で、豊かさと成長を支援します。
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+
+            <!-- ── Service 1: Fruits ── -->
+            <div class="card-gradient-border shadow-sm hover:shadow-2xl transition-all duration-600 flex flex-col reveal group">
+                <div class="p-8 md:p-10 flex flex-col h-full">
+
+                    <!-- Image -->
+                    <div class="relative h-64 md:h-72 w-full overflow-hidden rounded-2xl mb-8 bg-brand-cream">
+                        <img src="https://images.unsplash.com/photo-1619546813926-a78fa6372cd2?auto=format&fit=crop&w=900&q=85"
+                             alt="Whitespace Fruits"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                             onerror="this.src='https://placehold.co/900x600/f0ede6/c96a4a?text=Whitespace+Fruits'">
+                        <div class="absolute inset-0 img-overlay"></div>
+                        <span class="tag-pill absolute top-4 left-4 bg-brand-accent text-white shadow-sm">
+                            01 / ONLINE SHOP
+                        </span>
+                    </div>
+
+                    <!-- Body -->
+                    <div class="flex-1 flex flex-col">
+                        <span class="text-[0.7rem] tracking-[0.25em] text-brand-accent font-semibold uppercase">自然の恵みを、日常の余白に</span>
+                        <h3 class="font-serif font-semibold tracking-tight mt-2 mb-4
+                                   text-[1.6rem] md:text-[2rem]">Whitespace Fruits</h3>
+                        <p class="text-brand-dark/65 font-light leading-[1.9] mb-6 text-[0.88rem] md:text-[0.93rem] flex-1">
+                            厳選された日本国内の上質なフルーツを、最高の状態でお届けするオンラインショップです。果物本来のみずみずしい美味しさと豊かな香りは、忙しい毎日にひとときの贅沢な「時間と味覚の余白」をもたらします。大切な方へのギフトや、自分へのご褒美に。
+                        </p>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-start gap-3 text-[0.84rem] text-brand-dark/75">
+                                <span class="mt-[0.45rem] w-1.5 h-1.5 rounded-full bg-brand-accent flex-shrink-0"></span>
+                                全国の信頼できる専業農家から直接買い付け
+                            </li>
+                            <li class="flex items-start gap-3 text-[0.84rem] text-brand-dark/75">
+                                <span class="mt-[0.45rem] w-1.5 h-1.5 rounded-full bg-brand-accent flex-shrink-0"></span>
+                                徹底した品質管理と、美しさを極めたオリジナルパッケージ
+                            </li>
+                            <li class="flex items-start gap-3 text-[0.84rem] text-brand-dark/75">
+                                <span class="mt-[0.45rem] w-1.5 h-1.5 rounded-full bg-brand-accent flex-shrink-0"></span>
+                                季節に合わせた完全予約制のフルーツコレクション
+                            </li>
+                        </ul>
+                        <div class="pt-6 border-t border-brand-line">
+                            <span class="inline-flex items-center gap-2 text-[0.78rem] font-semibold tracking-[0.18em] text-brand-accent
+                                         group-hover:gap-4 transition-all duration-300">
+                                ONLINE SHOP COMING SOON
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"/>
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── Service 2: Consulting ── -->
+            <div class="card-gradient-border shadow-sm hover:shadow-2xl transition-all duration-600 flex flex-col reveal group" style="transition-delay:120ms;">
+                <div class="p-8 md:p-10 flex flex-col h-full">
+
+                    <!-- Image -->
+                    <div class="relative h-64 md:h-72 w-full overflow-hidden rounded-2xl mb-8 bg-brand-cream">
+                        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=85"
+                             alt="Consulting Coaching"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                             onerror="this.src='https://placehold.co/900x600/f0ede6/2c4a6e?text=Whitespace+Consulting'">
+                        <div class="absolute inset-0 img-overlay"></div>
+                        <span class="tag-pill absolute top-4 left-4 bg-brand-intellect text-white shadow-sm">
+                            02 / CONSULTING
+                        </span>
+                    </div>
+
+                    <!-- Body -->
+                    <div class="flex-1 flex flex-col">
+                        <span class="text-[0.7rem] tracking-[0.25em] text-brand-intellect font-semibold uppercase">思考をクリアにし、自律的成長を促す</span>
+                        <h3 class="font-serif font-semibold tracking-tight mt-2 mb-4
+                                   text-[1.6rem] md:text-[2rem]">Whitespace Coaching</h3>
+                        <p class="text-brand-dark/65 font-light leading-[1.9] mb-6 text-[0.88rem] md:text-[0.93rem] flex-1">
+                            企業経営者や個人事業主を対象に、事業成長の基盤をつくるコンサルコーチングを実施します。ただ課題を解決するだけでなく、クライアントの内なる声に耳を傾け、ビジョンを具体化するための「意思決定の余白」を提供します。
+                        </p>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-start gap-3 text-[0.84rem] text-brand-dark/75">
+                                <span class="mt-[0.45rem] w-1.5 h-1.5 rounded-full bg-brand-intellect flex-shrink-0"></span>
+                                経営層の孤独に寄り添うマンツーマンエグゼクティブコーチング
+                            </li>
+                            <li class="flex items-start gap-3 text-[0.84rem] text-brand-dark/75">
+                                <span class="mt-[0.45rem] w-1.5 h-1.5 rounded-full bg-brand-intellect flex-shrink-0"></span>
+                                事業戦略の再構築と、メンバーの自発性を引き出す組織設計
+                            </li>
+                            <li class="flex items-start gap-3 text-[0.84rem] text-brand-dark/75">
+                                <span class="mt-[0.45rem] w-1.5 h-1.5 rounded-full bg-brand-intellect flex-shrink-0"></span>
+                                実践に焦点を当てたロードマップ作成と伴走支援
+                            </li>
+                        </ul>
+                        <div class="pt-6 border-t border-brand-line">
+                            <span class="inline-flex items-center gap-2 text-[0.78rem] font-semibold tracking-[0.18em] text-brand-intellect
+                                         group-hover:gap-4 transition-all duration-300">
+                                LEARN ABOUT OUR METHOD
+                                <!--
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"/>
+                                </svg>
+                                -->
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     MINDSPACE — Breathing Widget
+═══════════════════════════════════════════ -->
+<section id="concept" class="py-36 px-6 bg-white relative overflow-hidden">
+
+    <!-- Background decoration -->
+    <div class="absolute inset-0 dot-grid opacity-60 pointer-events-none"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-brand-accent/3 blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-4xl mx-auto text-center reveal">
+        <span class="tag-pill bg-brand-accent/8 text-brand-accent border border-brand-accent/20">
+            <span class="w-1 h-1 rounded-full bg-brand-accent"></span>
+            EXPERIENCE WHITESPACE
+        </span>
+        <h2 class="font-serif font-semibold tracking-tight mt-4 mb-5
+                   text-[1.9rem] md:text-[3rem]">思考をリセットする、３秒間の深呼吸</h2>
+        <p class="text-brand-dark/50 font-light max-w-xl mx-auto mb-16 text-[0.88rem] md:text-[0.95rem] leading-[2]">
+            この円が拡大するときに息を吸い、縮小するときに息を吐いてみてください。<br>一度立ち止まり、頭の中に「余白」を作ることで、新しい視点が見つかります。
+        </p>
+
+        <!-- Breath widget -->
+        <div class="relative flex items-center justify-center h-72">
+            <div class="absolute w-56 h-56 rounded-full border border-brand-accent/15 bg-brand-accent/4 animate-breath"></div>
+            <div class="absolute w-40 h-40 rounded-full border border-brand-intellect/15 bg-brand-intellect/6 animate-breath" style="animation-delay:-2s;"></div>
+            <div class="absolute w-28 h-28 rounded-full border border-brand-dark/10 bg-brand-cream animate-breath" style="animation-delay:-1s;"></div>
+            <div class="relative w-20 h-20 rounded-full bg-brand-dark flex items-center justify-center z-10
+                        hover:bg-brand-accent transition-colors duration-700 cursor-default shadow-lg">
+                <span class="font-serif text-white text-[0.6rem] tracking-[0.18em]">ws</span>
+            </div>
+        </div>
+
+        <p class="mt-6 text-[0.65rem] tracking-[0.35em] text-brand-dark/30 uppercase font-medium">
+            Inhale &nbsp;·&nbsp; Exhale &nbsp;·&nbsp; Repeat
+        </p>
+    </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     STRENGTHS
+═══════════════════════════════════════════ -->
+<section class="py-36 px-6 bg-brand-light relative">
+    <div class="max-w-7xl mx-auto">
+
+        <!-- Section label -->
+        <div class="mb-20 reveal">
+            <span class="tag-pill bg-brand-dark/5 text-brand-dark/50 border border-brand-line">
+                OUR STRENGTHS
+            </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">
+
+            <!-- Strength 1 -->
+            <div class="relative space-y-5 reveal">
+                <span class="strength-num">01</span>
+                <span class="text-[0.68rem] tracking-[0.25em] text-brand-accent font-semibold uppercase">STRENGTH 01</span>
+                <h3 class="font-serif font-semibold tracking-tight leading-snug
+                           text-[1.25rem] md:text-[1.4rem]">感性と理性の高度な融合</h3>
+                <div class="w-8 h-[2px] bg-brand-accent rounded-full"></div>
+                <p class="text-brand-dark/65 font-light leading-[2] text-[0.88rem] md:text-[0.92rem]">
+                    果物の選定・お届け（感覚・情緒へのアプローチ）と、コンサルコーチング（思考・論理へのアプローチ）の両輪を持つことで、ビジネスリーダーの全体最適を促し、直感と論理を両立した独自の意志決定力を育みます。
+                </p>
+            </div>
+
+            <!-- Strength 2 -->
+            <div class="relative space-y-5 reveal" style="transition-delay:150ms;">
+                <span class="strength-num">02</span>
+                <span class="text-[0.68rem] tracking-[0.25em] text-brand-intellect font-semibold uppercase">STRENGTH 02</span>
+                <h3 class="font-serif font-semibold tracking-tight leading-snug
+                           text-[1.25rem] md:text-[1.4rem]">伴走型で確かな成長を支援</h3>
+                <div class="w-8 h-[2px] bg-brand-intellect rounded-full"></div>
+                <p class="text-brand-dark/65 font-light leading-[2] text-[0.88rem] md:text-[0.92rem]">
+                    一方的な知識の提示に留まらず、現状整理、本質的な課題の発見、解決ロードマップの立案から実行体制の構築まで、クライアントの進捗に合わせて常に伴走。目標の現実化まで徹底的にサポートします。
+                </p>
+            </div>
+
+            <!-- Strength 3 -->
+            <div class="relative space-y-5 reveal" style="transition-delay:300ms;">
+                <span class="strength-num">03</span>
+                <span class="text-[0.68rem] tracking-[0.25em] text-brand-accent font-semibold uppercase">STRENGTH 03</span>
+                <h3 class="font-serif font-semibold tracking-tight leading-snug
+                           text-[1.25rem] md:text-[1.4rem]">経営者の孤独を解消する余白</h3>
+                <div class="w-8 h-[2px] bg-brand-accent rounded-full"></div>
+                <p class="text-brand-dark/65 font-light leading-[2] text-[0.88rem] md:text-[0.92rem]">
+                    日々の多忙から完全に切り離された客観的な対話の場を創り出すことで、頭脳をクリアにし、本当に重要な経営の意思決定を恐れずに実行できる、精神的なホームとしての「心の余白」を提供し続けます。
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     COMPANY PROFILE
+═══════════════════════════════════════════ -->
+<section id="profile" class="py-36 px-6 bg-white relative overflow-hidden">
+
+    <!-- Decorative -->
+    <div class="absolute right-0 top-0 w-72 h-72 bg-brand-intellect/3 rounded-bl-full pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24">
+
+            <!-- Title col -->
+            <div class="lg:col-span-4 reveal">
+                <span class="tag-pill bg-brand-dark/5 text-brand-dark/45 border border-brand-line">
+                    COMPANY INFO
+                </span>
+                <h2 class="font-serif font-semibold tracking-tight mt-4
+                           text-[2rem] md:text-[2.8rem]">会社概要</h2>
+                <p class="text-brand-dark/45 mt-5 font-light text-[0.85rem] leading-[2]">
+                    株式会社whitespaceは、思考の整理と情緒の活性化を通じて、人々やビジネスが一歩前へ踏み出せる空間を提供しています。
+                </p>
+            </div>
+
+            <!-- Info col -->
+            <div class="lg:col-span-8 reveal">
+
+                <!-- Table -->
+                <div class="divide-y divide-brand-line border-t border-brand-line">
+
+                    <div class="profile-row grid grid-cols-1 md:grid-cols-12 py-6 px-2 rounded-lg">
+                        <span class="md:col-span-4 text-[0.7rem] tracking-[0.2em] text-brand-dark/40 uppercase font-medium self-center">会社名</span>
+                        <span class="md:col-span-8 text-[0.95rem] font-medium mt-1.5 md:mt-0">株式会社whitespace</span>
+                    </div>
+
+                    <div class="profile-row grid grid-cols-1 md:grid-cols-12 py-6 px-2 rounded-lg">
+                        <span class="md:col-span-4 text-[0.7rem] tracking-[0.2em] text-brand-dark/40 uppercase font-medium self-center">代表者</span>
+                        <span class="md:col-span-8 text-[0.95rem] font-medium mt-1.5 md:mt-0">東 慎吾 <span class="font-light text-brand-dark/50 text-sm ml-1">Shingo Azuma</span></span>
+                    </div>
+
+                    <div class="profile-row grid grid-cols-1 md:grid-cols-12 py-6 px-2 rounded-lg">
+                        <span class="md:col-span-4 text-[0.7rem] tracking-[0.2em] text-brand-dark/40 uppercase font-medium">事業内容</span>
+                        <div class="md:col-span-8 text-[0.88rem] leading-[2] mt-1.5 md:mt-0 space-y-1 text-brand-dark/80">
+                            <p>オンラインショップでのフルーツ販売（Whitespace Fruits）</p>
+                            <p>企業および個人事業主向けコンサルコーチング（Whitespace Coaching）</p>
+                        </div>
+                    </div>
+
+                    <div class="profile-row grid grid-cols-1 md:grid-cols-12 py-6 px-2 rounded-lg">
+                        <span class="md:col-span-4 text-[0.7rem] tracking-[0.2em] text-brand-dark/40 uppercase font-medium self-center">所在地</span>
+                        <div class="md:col-span-8 text-[0.88rem] leading-[2] mt-1.5 md:mt-0 text-brand-dark/80">
+                            <p>〒160-0016 東京都新宿区信濃町5-1</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Map placeholder -->
+                <div class="relative mt-10 w-full h-56 bg-brand-cream rounded-2xl overflow-hidden border border-brand-line
+                            flex flex-col items-center justify-center text-center select-none group dot-grid">
+                    <div class="w-11 h-11 rounded-full border border-brand-dark/20 flex items-center justify-center mb-3
+                                group-hover:scale-110 group-hover:border-brand-intellect/40 transition-all duration-500">
+                        <span class="font-serif text-[0.75rem] font-semibold tracking-widest text-brand-dark/60">N</span>
+                    </div>
+                    <p class="text-[0.65rem] tracking-[0.22em] font-medium text-brand-dark/50 uppercase">Tokyo, Shinjuku, Shinanomachi</p>
+                    <p class="text-[0.72rem] text-brand-dark/35 mt-1">〒160-0016 東京都新宿区信濃町5-1</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════ -->
+<footer class="bg-brand-dark text-white py-14 px-6">
+    <div class="max-w-7xl mx-auto">
+
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-white/10">
+            <div>
+                <div class="flex items-center gap-2.5 mb-3">
+                    <span class="font-serif text-xl font-semibold tracking-[0.18em]">whitespace</span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-accent"></span>
+                </div>
+                <p class="text-white/35 text-[0.78rem] font-light tracking-wide leading-[1.8]">
+                    Create Space, Inspire Growth
+                </p>
+            </div>
+            <nav class="flex flex-wrap gap-x-8 gap-y-3" aria-label="フッターナビゲーション">
+                <a href="#about"    class="text-[0.75rem] tracking-[0.15em] text-white/45 hover:text-white transition-colors duration-200">ABOUT</a>
+                <a href="#services" class="text-[0.75rem] tracking-[0.15em] text-white/45 hover:text-white transition-colors duration-200">SERVICES</a>
+                <a href="#concept"  class="text-[0.75rem] tracking-[0.15em] text-white/45 hover:text-white transition-colors duration-200">MINDSPACE</a>
+                <a href="#profile"  class="text-[0.75rem] tracking-[0.15em] text-white/45 hover:text-white transition-colors duration-200">PROFILE</a>
+            </nav>
+        </div>
+
+        <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-[0.72rem] text-white/25 tracking-wider">
+                &copy; 2026 whitespace Inc. All rights reserved.
+            </p>
+            <p class="text-[0.72rem] text-white/20 tracking-wider">
+                〒160-0016 東京都新宿区信濃町5-1
+            </p>
+        </div>
+
+    </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════
+     SCRIPTS
+═══════════════════════════════════════════ -->
+<script>
+    /* ── Reveal on scroll ── */
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    /* ── Header scroll effect ── */
+    const header    = document.getElementById('main-header');
+    const headerBg  = document.getElementById('header-bg');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 40) {
+            headerBg.classList.add('shadow-sm');
+        } else {
+            headerBg.classList.remove('shadow-sm');
+        }
+    }, { passive: true });
+
+    /* ── Mobile menu ── */
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu    = document.getElementById('mobile-menu');
+    const bar1 = document.getElementById('bar1');
+    const bar2 = document.getElementById('bar2');
+    const bar3 = document.getElementById('bar3');
+    let isMenuOpen = false;
+
+    const toggleMenu = () => {
+        isMenuOpen = !isMenuOpen;
+        if (isMenuOpen) {
+            mobileMenu.classList.remove('hidden');
+            bar1.style.transform = 'rotate(45deg) translate(2px, 2px)';
+            bar2.style.opacity   = '0';
+            bar3.style.transform = 'rotate(-45deg) translate(2px, -2px)';
+            document.body.classList.add('overflow-hidden');
+        } else {
+            mobileMenu.classList.add('hidden');
+            bar1.style.transform = 'none';
+            bar2.style.opacity   = '1';
+            bar3.style.transform = 'none';
+            document.body.classList.remove('overflow-hidden');
+        }
+    };
+
+    mobileMenuBtn.addEventListener('click', toggleMenu);
+    document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => { if (isMenuOpen) toggleMenu(); });
+    });
+</script>
+
+</body>
+</html>
